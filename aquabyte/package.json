@@ -1,0 +1,33 @@
+{
+  "name": "aquabyte",
+  "version": "1.0.0",
+  "description": "AquaByte - Water Intake Logger",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "db": "npx json-server --watch db.json --port 3001",
+    "full": "concurrently \"npm run db\" \"npm run start\""
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.2"
+  },
+  "keywords": [
+    "water",
+    "intake",
+    "logger",
+    "hydration",
+    "aquabyte"
+  ],
+  "author": "AquaByte Team",
+  "license": "MIT"
+}

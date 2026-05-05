@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaByte - History</title>
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/history.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>
+                <img src="images/logo.png" alt="Logo" class="header-logo"> 
+                AquaByte
+            </h1>
+            <div class="user-menu">
+                <span id="username">User</span>
+                <a href="dashboard.html" class="btn btn-nav">Dashboard</a>
+                <button id="logoutBtn" class="btn btn-logout">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="history-container">
+            <section class="card summary-section">
+                <h2>Summary</h2>
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Logs</span>
+                        <span class="stat-value highlight" id="totalLogs">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Intake</span>
+                        <span class="stat-value highlight" id="totalIntake">0ml</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Daily Average</span>
+                        <span class="stat-value highlight" id="dailyAverage">0ml</span>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card filter-section">
+                <h2>Filter by Date</h2>
+                <div class="filter-controls">
+                    <div class="input-group">
+                        <input type="date" id="dateFilter" class="date-input">
+                    </div>
+                    <div class="button-group">
+                        <button id="filterBtn" class="btn btn-primary">Filter</button>
+                        <button id="clearFilterBtn" class="btn btn-outline">Clear</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card logs-section">
+                <h2>Full History</h2>
+                <div class="table-wrapper">
+                    <table id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody"></tbody>
+                    </table>
+                    <div id="noHistoryMessage" class="empty-state" style="display: none;">
+                        No logs found for the selected date range.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="logoutModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3>Are you sure?</h3>
+            <p>Do you really want to log out of AquaByte?</p>
+            <div class="modal-buttons">
+                <button id="confirmLogout" class="btn btn-logout">YES</button>
+                <button id="cancelLogout" class="btn btn-outline">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/history.js"></script>
+</body>
+</html>

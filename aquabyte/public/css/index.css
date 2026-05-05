@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, #052e16 0%, #14532d 50%, #166534 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 44px 36px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(134, 239, 172, 0.2);
+    text-align: center;
+    border: 1px solid rgba(134, 239, 172, 0.3);
+}
+
+.logo-container {
+    margin-bottom: 20px;
+}
+
+.auth-logo {
+    width: 80px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(22, 101, 52, 0.25));
+}
+
+.auth-header h1 {
+    color: #15803d;
+    font-size: 2.6rem;
+    margin: 0 0 10px 0;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.auth-header h2 {
+    color: #166534;
+    font-size: 1.1rem;
+    margin: 0 0 12px 0;
+    font-weight: 600;
+}
+
+.auth-header p {
+    color: #4b7c5f;
+    font-size: 0.95rem;
+    margin: 0 0 32px 0;
+    line-height: 1.6;
+}
+
+.auth-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.btn {
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: block;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #15803d, #14532d);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #16a34a;
+    border: 2px solid #16a34a;
+}
+
+.btn-secondary:hover {
+    background: rgba(22, 163, 74, 0.08);
+    color: #15803d;
+    border-color: #15803d;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .auth-card {
+        padding: 30px 20px;
+    }
+
+    .auth-actions {
+        flex-direction: column;
+    }
+}

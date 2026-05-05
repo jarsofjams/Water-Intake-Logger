@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaByte - Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>
+                <img src="images/logo.png" alt="AquaByte Logo" class="header-logo">
+                AquaByte
+            </h1>
+            <div class="user-menu">
+                <span id="username">User</span>
+                <a href="history.html" class="btn btn-nav">History</a>
+                <button id="logoutBtn" class="btn btn-logout">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="dashboard-grid">
+            <section class="card settings-card">
+                <h2>Daily Goal Settings</h2>
+                <div class="goal-controls">
+                    <div class="gender-selector">
+                        <label class="gender-option">
+                            <input type="radio" name="gender" value="women" required>
+                            <span>Woman</span>
+                        </label>
+                        <label class="gender-option">
+                            <input type="radio" name="gender" value="men" required>
+                            <span>Man</span>
+                        </label>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="goalInput" placeholder="Enter Goal (ml)" min="1000" max="4000">
+                        <button id="updateGoalBtn" class="btn btn-primary">Update</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card progress-card">
+                <h2>Daily Progress</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">Goal</span>
+                        <span class="stat-value" id="dailyGoal">2000ml</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Current</span>
+                        <span class="stat-value highlight" id="currentIntake">0ml</span>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar">
+                        <span id="progressText">0%</span>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card intake-card">
+                <h2>Add Intake</h2>
+                <div class="type-grid">
+                    <button class="type-btn active" data-type="Water">
+                        <i data-lucide="droplets"></i><span>Water</span>
+                    </button>
+                    <button class="type-btn" data-type="Tea">
+                        <i data-lucide="leaf"></i><span>Tea</span>
+                    </button>
+                    <button class="type-btn" data-type="Coffee">
+                        <i data-lucide="coffee"></i><span>Coffee</span>
+                    </button>
+                    <button class="type-btn" data-type="Soda">
+                        <i data-lucide="cup-soda"></i><span>Soda</span>
+                    </button>
+                </div>
+                <div class="quick-add-grid">
+                    <button class="btn btn-outline" data-amount="150">+150ml</button>
+                    <button class="btn btn-outline" data-amount="250">+250ml</button>
+                    <button class="btn btn-outline" data-amount="350">+350ml</button>
+                    <button class="btn btn-outline" data-amount="500">+500ml</button>
+                </div>
+                <div class="input-group custom-add">
+                    <input type="number" id="customAmount" placeholder="Custom ml">
+                    <button id="addCustomBtn" class="btn btn-primary">Add</button>
+                </div>
+            </section>
+            
+            <section class="card logs-card">
+                <h2>Today's Logs</h2>
+                <div class="table-wrapper">
+                    <table id="logsTable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody"></tbody>
+                    </table>
+                    <div id="noLogsMessage" class="empty-state">
+                        No logs yet. Drink up!
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <script src="js/dashboard.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
